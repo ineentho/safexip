@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.5](https://github.com/ineentho/safexip/compare/v0.2.4...v0.2.5) - 2026-12-28
+
+### Other
+
+- Add OpenShip git deploy config that builds safexip from the Dockerfile ([#43](https://github.com/ineentho/safexip/pull/43))
+
 ### Added
 
 - Add a root `openship.json` so OpenShip can build the distroless image from git and keep the existing DNS port mappings and `safexip.henrikdev.com` route.
