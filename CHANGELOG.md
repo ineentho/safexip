@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Add a root `openship.json` so OpenShip can build the distroless image from git and keep the existing DNS port mappings and `safexip.henrikdev.com` route.
+
 ## [0.2.4](https://github.com/ineentho/safexip/compare/v0.2.3...v0.2.4) - 2026-12-28
 
 ### Other
