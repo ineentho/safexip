@@ -2,7 +2,7 @@ name: safexip
 
 services:
   traefik:
-    image: traefik:v3.7.8@sha256:4299bbed850421258fc5448c2e0e6ad350981d4d335a68de11b92448aedbefe5
+    image: traefik:v3.7.23@sha256:b6dce0b5902ca369f049d44a97f4932856472682764e2572f760694a9e61c968
     container_name: safexip-traefik
     restart: unless-stopped
     command:

@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Security
 
 - Rebuild the published container image from a static musl binary on distroless so the runtime no longer includes Debian OS packages with fixable HIGH/CRITICAL vulnerabilities.
+- Bump the production Compose Traefik image from v3.7.8 to v3.7.23.
 
 ## [0.2.3](https://github.com/ineentho/safexip/compare/v0.2.2...v0.2.3) - 2026-07-19
 
