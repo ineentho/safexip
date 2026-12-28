@@ -317,6 +317,7 @@ mod tests {
     use crate::state::AddError;
     use crate::wire::AcmeWireCapacity;
     use hickory_proto::op::{Message, MessageType, Query};
+    use hickory_proto::rr::rdata::TXT;
 
     fn make_config() -> Config {
         Config {
@@ -721,10 +722,15 @@ mod tests {
         let request = Message::from_vec(&raw).unwrap();
         let mut response = Message::response(request.metadata.id, OpCode::Query);
         response.add_query(request.queries[0].clone());
-        response.add_answer(txt_record(
+        // hickory-proto 0.26.4 rejects oversized TXT strings at construction
+        // time, so build the invalid record through the deprecated unchecked
+        // constructor to keep covering the SERVFAIL serialization path.
+        #[allow(deprecated)]
+        let oversized = TXT::new(vec!["x".repeat(256)]);
+        response.add_answer(Record::from_rdata(
             Name::from_ascii("_acme-challenge.xip.test").unwrap(),
             60,
-            "x".repeat(256),
+            RData::TXT(oversized),
         ));
 
         let encoded = handler.encode_complete_or_servfail(&request, &response);
