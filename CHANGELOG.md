@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- Rebuild the published container image from a static musl binary on distroless so the runtime no longer includes Debian OS packages with fixable HIGH/CRITICAL vulnerabilities.
+
 ## [0.2.3](https://github.com/ineentho/safexip/compare/v0.2.2...v0.2.3) - 2026-07-19
 
 ### Added
