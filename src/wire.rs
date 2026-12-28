@@ -93,7 +93,8 @@ impl CompleteMessage for Message {
 }
 
 pub fn txt_record(name: Name, ttl: u32, value: String) -> Record {
-    Record::from_rdata(name, ttl, RData::TXT(TXT::new(vec![value])))
+    let txt = TXT::try_from(value).expect("validated TXT value");
+    Record::from_rdata(name, ttl, RData::TXT(txt))
 }
 
 pub fn soa_record(zone: &Name, ns_hostname: &Name, serial: u32) -> Record {

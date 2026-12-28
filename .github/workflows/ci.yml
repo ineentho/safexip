@@ -69,3 +69,42 @@ jobs:
         run: |
           ulimit -n 4096
           cargo test --test server_e2e tcp_connection_limit_releases_capacity --locked -- --ignored --exact
+
+  docker:
+    name: Build and smoke container image
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+
+      - name: Install DNS test tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends curl dnsutils
+
+      - name: Build release image
+        run: docker buildx build --load -f Dockerfile.release -t safexip:ci .
+
+      - name: Confirm file capabilities for unprivileged port 53
+        run: |
+          name=safexip-capcheck
+          docker run --detach --name "$name" \
+            --env SAFEXIP_DOMAIN=xip.test \
+            --env SAFEXIP_NS_HOSTNAME=ns1.xip.test \
+            --env SAFEXIP_NS_HOSTNAME2=ns2.xip.test \
+            --env SAFEXIP_NS_IP=127.0.0.1 \
+            --env SAFEXIP_API_KEY=0123456789abcdef0123456789abcdef \
+            safexip:ci >/dev/null
+          trap 'docker rm -f "$name" >/dev/null 2>&1 || true' EXIT
+          pid=""
+          for _ in $(seq 1 50); do
+            pid="$(docker inspect --format '{{.State.Pid}}' "$name")"
+            [[ "$pid" != 0 ]] && break
+            sleep 0.1
+          done
+          test "$pid" != 0
+          # CAP_NET_BIND_SERVICE is capability 10 (0x400).
+          grep -Eq '^CapEff:[[:space:]]+0000000000000400$' "/proc/$pid/status"
+
+      - name: Smoke DNS, HTTP API, and runtime constraints
+        run: ./scripts/smoke-container.sh safexip:ci
