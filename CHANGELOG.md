@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.4](https://github.com/ineentho/safexip/compare/v0.2.3...v0.2.4) - 2026-12-28
+
+### Other
+
+- Clear HIGH/CRITICAL container vulnerabilities with a distroless runtime ([#41](https://github.com/ineentho/safexip/pull/41))
+
 ### Security
 
 - Rebuild the published container image from a static musl binary on distroless so the runtime no longer includes Debian OS packages with fixable HIGH/CRITICAL vulnerabilities.
